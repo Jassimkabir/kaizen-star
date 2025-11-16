@@ -16,6 +16,7 @@ import {
 } from './components/ui/sidebar';
 import { AppSidebar } from './components/shared/app-sidebar';
 import { AppHeader } from './components/shared/app-header';
+import { ThemeProvider } from './components/theme/theme-provider';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -40,15 +41,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <SidebarProvider>
-          <AppSidebar />
-          <SidebarInset>
-            <AppHeader />
-            <main>{children}</main>
-          </SidebarInset>
-          <ScrollRestoration />
-        </SidebarProvider>
-        <Scripts />
+        <ThemeProvider defaultTheme='dark' storageKey='vite-ui-theme'>
+          <SidebarProvider>
+            <AppSidebar />
+            <SidebarInset>
+              <AppHeader />
+              <main>{children}</main>
+            </SidebarInset>
+            <ScrollRestoration />
+          </SidebarProvider>
+          <Scripts />
+        </ThemeProvider>
       </body>
     </html>
   );
