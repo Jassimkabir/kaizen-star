@@ -37,7 +37,7 @@ export const TABS = [
     component: <UserTasks />,
   },
 ];
-const HomePage = () => {
+const HomePage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>(TABS[0].id);
 
   return (

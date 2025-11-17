@@ -19,7 +19,7 @@ const RecentActivities: React.FC = () => {
     fetchRecentActivities();
   }, [fetchRecentActivities]);
 
-  useAutoRefresh(fetchRecentActivities, 10_000);
+  useAutoRefresh(fetchRecentActivities, 10000);
 
   return (
     <Card className='min-h-[180px]'>
