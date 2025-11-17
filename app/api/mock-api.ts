@@ -16,11 +16,62 @@ const getRecentActivities = () =>
 const getStatistics = () =>
   mockFetch(
     {
-      totalUsers: 1205,
-      activeUsers: 342,
-      newRegistrations: 25,
-      revenue: 18500,
-      conversionRate: '4.5%',
+      stats: [
+        {
+          id: 1,
+          title: 'Total Revenue',
+          value: 1250.0,
+          format: 'currency',
+          change: 12.5,
+          trend: 'up',
+          description: 'Trending up this month',
+        },
+        {
+          id: 2,
+          title: 'Total Users',
+          value: 1205,
+          format: 'number',
+          change: 8.2,
+          trend: 'up',
+          description: 'Growth from last month',
+        },
+        {
+          id: 3,
+          title: 'Active Users',
+          value: 342,
+          format: 'number',
+          change: -3.1,
+          trend: 'down',
+          description: 'Slight decrease this week',
+        },
+        {
+          id: 4,
+          title: 'New Registrations',
+          value: 25,
+          format: 'number',
+          change: 15.8,
+          trend: 'up',
+          description: 'Increase from last week',
+        },
+        {
+          id: 5,
+          title: 'Conversion Rate',
+          value: 4.5,
+          format: 'percentage',
+          change: 2.3,
+          trend: 'up',
+          description: 'Improved conversion',
+        },
+        {
+          id: 6,
+          title: 'Visitors',
+          value: 8450,
+          format: 'number',
+          change: 5.4,
+          trend: 'up',
+          description: 'Visitors for the last 6 months',
+        },
+      ],
     },
     1500
   );

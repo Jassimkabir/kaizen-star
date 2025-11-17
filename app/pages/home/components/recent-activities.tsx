@@ -1,8 +1,8 @@
-import { Loader2 } from 'lucide-react';
+import { RotateCw } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { getRecentActivities } from '~/api/mock-api';
-import { useAutoRefresh } from '~/hooks/use-auto-refresh';
 import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card';
+import { useAutoRefresh } from '~/hooks/use-auto-refresh';
 
 const RecentActivities: React.FC = () => {
   const [activities, setActivities] = useState<any[]>([]);
@@ -23,12 +23,11 @@ const RecentActivities: React.FC = () => {
 
   return (
     <Card className='min-h-[180px]'>
-      <CardHeader>
-        <div className='flex items-center justify-between'>
-          <CardTitle>Recent Activities</CardTitle>
-          {loading && <Loader2 className='w-4 h-4 animate-spin' />}
-        </div>
+      <CardHeader className='flex items-center justify-between'>
+        <CardTitle>Recent Activities</CardTitle>
+        {loading && <RotateCw className='w-4 h-4 animate-spin' />}
       </CardHeader>
+
       <CardContent>
         <div className='space-y-2'>
           {activities.map((a) => (
@@ -44,9 +43,9 @@ const RecentActivities: React.FC = () => {
             </Card>
           ))}
           {activities.length === 0 && !loading && (
-            <li className='text-sm text-muted-foreground'>
+            <div className='text-sm text-muted-foreground'>
               No recent activities
-            </li>
+            </div>
           )}
         </div>
       </CardContent>

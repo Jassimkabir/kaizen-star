@@ -70,12 +70,6 @@ const HomePage = () => {
               </TabsTrigger>
             ))}
           </TabsList>
-          <div className='flex items-center gap-2'>
-            <Button variant='outline' size='sm'>
-              <RotateCcw />
-              <span className='hidden lg:inline'>Refresh</span>
-            </Button>
-          </div>
         </div>
         {TABS.map((tab) => (
           <TabsContent key={tab.id} value={tab.id}>
