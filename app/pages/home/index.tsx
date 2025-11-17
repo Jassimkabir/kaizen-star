@@ -1,9 +1,6 @@
+import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '~/components/ui/tabs';
-import RecentActivities from './components/recent-activities';
-import StatisticsSummary from './components/statistics-summary';
-import Notifications from './components/notifications';
-import UserTasks from './components/user-tasks';
+import { Button } from '~/components/ui/button';
 import { Label } from '~/components/ui/label';
 import {
   Select,
@@ -12,8 +9,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '~/components/ui/select';
-import { Button } from '~/components/ui/button';
-import { RotateCcw } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
+import Notifications from './components/notifications';
+import RecentActivities from './components/recent-activities';
+import StatisticsSummary from './components/statistics-summary';
+import UserTasks from './components/user-tasks';
 
 export const TABS = [
   {

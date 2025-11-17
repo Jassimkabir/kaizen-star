@@ -9,14 +9,10 @@ import {
 
 import type { Route } from './+types/root';
 import './app.css';
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from './components/ui/sidebar';
-import { AppSidebar } from './components/shared/app-sidebar';
 import { AppHeader } from './components/shared/app-header';
+import { AppSidebar } from './components/shared/app-sidebar';
 import { ThemeProvider } from './components/theme/theme-provider';
+import { SidebarInset, SidebarProvider } from './components/ui/sidebar';
 
 export const links: Route.LinksFunction = () => [
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

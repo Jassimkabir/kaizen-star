@@ -1,10 +1,10 @@
-import HomePage from '~/pages/home/home-page';
+import HomePage from '~/pages/home';
 import type { Route } from './+types/home';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: 'New React Router App' },
-    { name: 'description', content: 'Welcome to React Router!' },
+    { title: 'Kaizen Star' },
+    { name: 'description', content: 'Kaizen Star' },
   ];
 }
 

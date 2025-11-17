@@ -1,11 +1,4 @@
-import {
-  Calendar,
-  Home,
-  Hospital,
-  Inbox,
-  Search,
-  Settings,
-} from 'lucide-react';
+import { Book, Home, Hospital } from 'lucide-react';
 import { Link } from 'react-router';
 
 import {
@@ -20,31 +13,19 @@ import {
   SidebarMenuItem,
 } from '~/components/ui/sidebar';
 
-const items = [
+const MAIN_MENU_ITEMS = [
   {
     title: 'Home',
     url: '/',
     icon: Home,
   },
+];
+
+const DOCUMENTS_MENU_ITEMS = [
   {
-    title: 'Inbox',
-    url: '#',
-    icon: Inbox,
-  },
-  {
-    title: 'Calendar',
-    url: '#',
-    icon: Calendar,
-  },
-  {
-    title: 'Search',
-    url: '#',
-    icon: Search,
-  },
-  {
-    title: 'Settings',
-    url: '#',
-    icon: Settings,
+    title: 'Design and Decision',
+    url: '/design-and-decision',
+    icon: Book,
   },
 ];
 
@@ -68,10 +49,26 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {items.map((item) => (
+              {MAIN_MENU_ITEMS.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <Link to={item.url}>
+                      <item.icon />
+                      <span>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Documents</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {DOCUMENTS_MENU_ITEMS.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <Link to={item.url}>
